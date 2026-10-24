@@ -73,6 +73,14 @@ def seven_func(arr):
     print(f"Главная диагональ: {main_d}")
     print(f"Побочная диагональ: {sec_d}")
 
+def nine_func(arr):
+    print("\nФункция 9: Сумма элементов выше главной диагонали")
+    sum_d = 0
+    for i in range(lines):
+        for j in range(i + 1, columns):
+            sum_d += arr[i][j]
+    print(f"Сумма элементов выше главной диагонали: {sum_d}")
+
 def main():
     while True:
         print("Главное меню:")
@@ -93,6 +101,7 @@ def main():
                 print("\nВыполнение функций")
                 print("1. Функция 6: Суммы строк и столбцов")
                 print("2. Функция 7: Главная и побочная диагонали")
+                print("3. Функция 9: Сумма элементов выше главной диагонали")
                 print("0. Назад")
                 f_choice = int(input("Выберите функцию: "))
                 if f_choice == 0:
@@ -101,6 +110,8 @@ def main():
                     six_func(array)
                 elif f_choice == 2:
                     seven_func(array)
+                elif f_choice == 3:
+                    nine_func(array)
         elif choice == 5:
             print("Выход из программы")
             break
