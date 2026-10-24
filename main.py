@@ -81,6 +81,18 @@ def nine_func(arr):
             sum_d += arr[i][j]
     print(f"Сумма элементов выше главной диагонали: {sum_d}")
 
+def tf_func(arr):
+    print("\nФункция 24: Индексы максимального элемента")
+    mx_a = max(arr[i][j] for i in range(lines) for j in range(columns))
+    for i in range(lines):
+        for j in range(columns):
+            if arr[i][j] == mx_a:
+                mx_i = i
+                mx_j = j
+    print(f"Максимальный элемент: {mx_a}")
+    print(f"Находится в строке {mx_i}, столбце {mx_j}")
+    
+
 def main():
     while True:
         print("Главное меню:")
@@ -102,6 +114,7 @@ def main():
                 print("1. Функция 6: Суммы строк и столбцов")
                 print("2. Функция 7: Главная и побочная диагонали")
                 print("3. Функция 9: Сумма элементов выше главной диагонали")
+                print("4. Функция 24: Индексы максимального элемента")
                 print("0. Назад")
                 f_choice = int(input("Выберите функцию: "))
                 if f_choice == 0:
@@ -112,6 +125,8 @@ def main():
                     seven_func(array)
                 elif f_choice == 3:
                     nine_func(array)
+                elif f_choice == 4:
+                    tf_func(array)
         elif choice == 5:
             print("Выход из программы")
             break
