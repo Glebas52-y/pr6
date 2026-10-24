@@ -91,7 +91,19 @@ def tf_func(arr):
                 mx_j = j
     print(f"Максимальный элемент: {mx_a}")
     print(f"Находится в строке {mx_i}, столбце {mx_j}")
-    
+
+def ts_func(arr):
+    print("\nФункция 26: Минимум среди максимумов строк")
+    min_lines = min([max(arr[i]) for i in range(lines)])
+    min_i = 0
+    min_j = 0
+    for i in range(lines):
+        for j in range(columns):
+            if arr[i][j] == min_lines:
+                min_i = i
+                min_j = j
+    print(f"Минимальный элемент среди максимальных: {min_lines}")
+    print(f"Находится в строке {min_i}, столбце {min_j}")
 
 def main():
     while True:
@@ -115,6 +127,7 @@ def main():
                 print("2. Функция 7: Главная и побочная диагонали")
                 print("3. Функция 9: Сумма элементов выше главной диагонали")
                 print("4. Функция 24: Индексы максимального элемента")
+                print("5. Функция 26: Минимум среди максимумов строк")
                 print("0. Назад")
                 f_choice = int(input("Выберите функцию: "))
                 if f_choice == 0:
@@ -127,6 +140,8 @@ def main():
                     nine_func(array)
                 elif f_choice == 4:
                     tf_func(array)
+                elif f_choice == 5:
+                    ts_func(array)
         elif choice == 5:
             print("Выход из программы")
             break
