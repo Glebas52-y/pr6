@@ -62,6 +62,17 @@ def six_func(arr):
             col_sum += arr[j][i]
         print(f"  Столбец {i}: {col_sum}")
 
+def seven_func(arr):
+    print("\nФункция 7: Главная и побочная диагонали")
+    main_d = []
+    sec_d = []
+    min_s = min(lines, columns)
+    for i in range(min_s):
+        main_d.append(arr[i][i])
+        sec_d.append(arr[i][-1 - i])
+    print(f"Главная диагональ: {main_d}")
+    print(f"Побочная диагональ: {sec_d}")
+
 def main():
     while True:
         print("Главное меню:")
@@ -81,12 +92,15 @@ def main():
             while True:
                 print("\nВыполнение функций")
                 print("1. Функция 6: Суммы строк и столбцов")
+                print("2. Функция 7: Главная и побочная диагонали")
                 print("0. Назад")
                 f_choice = int(input("Выберите функцию: "))
                 if f_choice == 0:
                     break
                 elif f_choice == 1:
                     six_func(array)
+                elif f_choice == 2:
+                    seven_func(array)
         elif choice == 5:
             print("Выход из программы")
             break
