@@ -1,18 +1,13 @@
 import random
 
-array = []
-lines = 0
-columns = 0
-
 def input_size():
-    global lines, columns
     print("\nВведите размер массива")
-    lines = int(input("Количество строк: "))
-    columns = int(input("Количество столбцов: "))
-    print(f"Размер установлен: {lines} строк, {columns} столбцов.")
+    lines_is = int(input("Количество строк: "))
+    columns_is = int(input("Количество столбцов: "))
+    return (lines_is, columns_is)
 
-def create_array():
-    global array, lines, columns
+def create_array(ls, cs):
+    lines, columns = ls, cs
     while True:
         print("\nСоздание массива:")
         print("1. Вручную")
@@ -27,20 +22,18 @@ def create_array():
                     number = int(input(f"Элемент [{i}][{j}]: "))
                     column.append(number)
                 array.append(column)
-            print("Массив создан")
-            break
+            return array
         elif programm == 2:
             array = []
             for i in range(lines):
                 column = [random.randint(0, 100) for j in range(columns)]
                 array.append(column)
-            print("Массив создан")
-            break
+            return array
         else:
             break
-        
-def show_array():
-    global array
+
+def show_array(ay):
+    array = ay
     if array == []:
         print("Массив еще не создан")
         return
@@ -52,6 +45,7 @@ def show_array():
 def six_func(arr):
     print("\nФункция 6: Суммы строк и столбцов")
     print("Суммы строк: ")
+    lines, columns = len(arr), len(arr[0])
     for i in range(lines):
         line_sum = sum(arr[i])
         print(f"Строка {i}: {line_sum}")
@@ -64,6 +58,7 @@ def six_func(arr):
 
 def seven_func(arr):
     print("\nФункция 7: Главная и побочная диагонали")
+    lines, columns = len(arr), len(arr[0])
     main_d = []
     sec_d = []
     min_s = min(lines, columns)
@@ -75,6 +70,7 @@ def seven_func(arr):
 
 def nine_func(arr):
     print("\nФункция 9: Сумма элементов выше главной диагонали")
+    lines, columns = len(arr), len(arr[0])
     sum_d = 0
     for i in range(lines):
         for j in range(i + 1, columns):
@@ -83,6 +79,7 @@ def nine_func(arr):
 
 def tf_func(arr):
     print("\nФункция 24: Индексы максимального элемента")
+    lines, columns = len(arr), len(arr[0])
     mx_a = max(arr[i][j] for i in range(lines) for j in range(columns))
     for i in range(lines):
         for j in range(columns):
@@ -94,6 +91,7 @@ def tf_func(arr):
 
 def ts_func(arr):
     print("\nФункция 26: Минимум среди максимумов строк")
+    lines, columns = len(arr), len(arr[0])
     min_lines = min([max(arr[i]) for i in range(lines)])
     min_i = 0
     min_j = 0
@@ -107,7 +105,7 @@ def ts_func(arr):
 
 def main():
     while True:
-        print("Главное меню:")
+        print("\nГлавное меню:")
         print("1. Ввод размера массива")
         print("2. Создание массива")
         print("3. Просмотр массива")
@@ -115,11 +113,13 @@ def main():
         print("5. Выход")
         choice = int(input("Выберите пункт: "))
         if choice == 1:
-            input_size()
+            lines, columns = input_size()
+            print(f"Размер установлен: {lines} строк, {columns} столбцов.")
         elif choice == 2:
-            create_array()
+            array = create_array(lines, columns)
+            print("Массив создан")
         elif choice == 3:
-            show_array()
+            show_array(array)
         elif choice == 4:
             while True:
                 print("\nВыполнение функций")
